@@ -4,596 +4,972 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Balázs Járó - Senior Data Engineer</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Balázs Járó — Senior Data Engineer</title>
+    <meta name="description"
+        content="Senior Data Engineer specializing in scalable data platforms, ETL pipelines, and cloud analytics across AWS, Azure, and GCP.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
     <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
     <script src="https://kit.fontawesome.com/d0b96a4614.js" crossorigin="anonymous"></script>
+
     <style>
+        /* ----------  LangChain-inspired dark design tokens  ---------- */
+        :root {
+            --bg: #0c0e0d;
+            /* near-black canvas */
+            --bg-card: #16191a;
+            /* raised surface */
+            --bg-card-2: #1d2122;
+            --ink: #f3f5f2;
+            --ink-dark: #0c0e0d;
+            /* primary text */
+            --ink-soft: #9aa3a0;
+            /* muted text */
+            --accent: #faff69;
+            /* signature yellow */
+            --accent-soft: #faff6926;
+            --accent-line: #faff6940;
+            --accent-deep: #d8dd4a;
+            --accent-dark: #fbf309;
+            --line: #262b2b;
+            --radius: 18px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #e8e8e8;
+            background-color: var(--bg);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
         }
 
-        .card {
-            /* width: 300px; */
-            padding: 20px;
-            background: #fff;
-            border: 6px solid #000;
-            box-shadow: 12px 12px 0 #000;
-            transition: transform 0.3s, box-shadow 0.3s;
+        ::selection {
+            background: var(--accent);
+            color: #0c0e0d;
         }
 
-        .card:hover {
-            transform: translate(-5px, -5px);
-            box-shadow: 17px 17px 0 #000;
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
         }
 
-        .card__title {
-            font-size: 32px;
-            font-weight: 900;
-            color: #000;
+        /* eyebrow label */
+        .eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
             text-transform: uppercase;
-            margin-bottom: 15px;
-            display: block;
-            position: relative;
-            overflow: hidden;
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
-        .card__title::after {
+        .eyebrow::before {
+            content: "";
+            width: 22px;
+            height: 1.5px;
+            background: var(--accent);
+            display: inline-block;
+        }
+        /* linkedin card */
+        .card {
+        display: flex;
+        height: 35px;
+        width: 135px;
+        justify-content: right;
+        }
+
+        .card svg {
+        position: absolute;
+        display: flex;
+        width: 60%;
+        height: 100%;
+        font-size: 24px;
+        font-weight: 700;
+        opacity: 1;
+        transition: opacity 0.25s;
+        z-index: 2;
+        cursor: pointer;
+        }
+
+        .card .social-link1,.card .social-link2,.card .social-link3,.card .social-link4 {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 25%;
+        color: whitesmoke;
+        font-size: 24px;
+        text-decoration: none;
+        transition: 0.25s;
+        border-radius: 50px;
+        }
+
+        .card svg {
+        transform: scale(1);
+        }
+
+        .card .social-link2:hover {
+        background-color: #0a66c2;
+        animation: bounce_613 0.4s linear;
+        }
+
+        @keyframes bounce_613 {
+        40% {
+            transform: scale(1.4);
+        }
+
+        60% {
+            transform: scale(0.8);
+        }
+
+        80% {
+            transform: scale(1.2);
+        }
+
+        100% {
+            transform: scale(1);
+        }
+        }
+
+        /* surface card */
+        .surface {
+            background: var(--bg-card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease, border-color .35s ease;
+        }
+
+        .surface-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 24px 48px -28px rgba(0, 0, 0, .8);
+            border-color: var(--accent-line);
+        }
+
+        /* pill button */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .55rem;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: .95rem;
+            padding: .8rem 1.5rem;
+            transition: transform .2s ease, background .25s ease, color .25s ease, box-shadow .25s ease;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #0c0e0d;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-deep);
+            transform: translateY(-2px);
+            box-shadow: 0 16px 30px -16px var(--accent);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--ink);
+            border: 1px solid var(--line);
+        }
+
+        .btn-ghost:hover {
+            background: var(--accent);
+            color: #0c0e0d;
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* tech chip */
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .78rem;
+            padding: .35rem .75rem;
+            border-radius: 999px;
+            background: var(--accent);
+            color: var(--ink-dark);
+            border: 1px solid var(--line);
+            white-space: nowrap;
+            cursor: default;
+            user-select: none;
+            transition: transform .2s ease, background .25s ease, color .25s ease, box-shadow .25s ease, border-color .25s ease;
+        }
+
+        .chip:hover {
+            border-color: var(--accent-line);
+            color: var(--line);
+            box-shadow: 0 16px 30px -16px var(--accent);
+            transform: scale(1.12);
+        }
+
+        .chip-logo {
+            height: 1.25rem;
+            width: auto;
+            max-width: 5rem;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        /* timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
             content: "";
             position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 90%;
-            height: 3px;
-            background-color: #000;
-            transform: translateX(-100%);
-            transition: transform 0.5s;
+            left: 6px;
+            top: 6px;
+            bottom: 6px;
+            width: 2px;
+            background: linear-gradient(var(--accent-line), var(--line));
         }
 
-        .card:hover .card__title::after {
-            transform: translateX(0);
-        }
-
-        .card__content {
-            font-size: 16px;
-            line-height: 1.4;
-            color: #000;
-            margin-bottom: 20px;
-        }
-
-        .card__form {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .card__form input {
-            padding: 10px;
-            border: 3px solid #000;
-            font-size: 16px;
-            font-family: inherit;
-            transition: transform 0.3s;
-            width: calc(100% - 26px);
-            /* Adjust for padding and border */
-        }
-
-        .card__form input:focus {
-            outline: none;
-            transform: scale(1.05);
-            background-color: #000;
-            color: #ffffff;
-        }
-
-        .card__button {
-            border: 3px solid #000;
-            background: #000;
-            color: #fff;
-            padding: 10px;
-            font-size: 18px;
-            left: 20%;
-            font-weight: bold;
-            text-transform: uppercase;
-            cursor: pointer;
+        .t-node {
             position: relative;
-            overflow: hidden;
-            transition: transform 0.3s;
-            width: 50%;
-            height: 100%;
         }
 
-        .card__button::before {
-            content: "Sure?";
+        .t-node::before {
+            content: "";
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 105%;
-            background-color: #5ad641;
-            color: #000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transform: translateY(100%);
-            transition: transform 0.3s;
+            left: -2rem;
+            top: 7px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 3px solid var(--accent);
+            transition: background .3s ease, transform .3s ease;
         }
 
-        .card__button:hover::before {
-            transform: translateY(0);
+        .t-node:hover::before {
+            background: var(--accent);
+            transform: scale(1.15);
         }
 
-        .card__button:active {
-            transform: scale(0.95);
-        }
-
-        @keyframes glitch {
-            0% {
-                transform: translate(2px, 2px);
-            }
-
-            25% {
-                transform: translate(-2px, -2px);
-            }
-
-            50% {
-                transform: translate(-2px, 2px);
-            }
-
-            75% {
-                transform: translate(2px, -2px);
-            }
-
-            100% {
-                transform: translate(2px, 2px);
-            }
-        }
-
-        .glitch {
-            animation: glitch 0.3s infinite;
-        }
-
-
-        .cards {
-            /* width: 320px; */
-            padding: 30px;
-            background: #fff;
-            border: 8px solid #000000;
-            box-shadow: 15px 15px 0 #f2c5c5;
-            transform: rotate(-2deg);
-            transition: all 0.3s ease;
+        .bullet {
             position: relative;
-            overflow: hidden;
+            padding-left: 1.5rem;
+            margin-bottom: .55rem;
+            line-height: 1.55;
+            color: var(--ink-soft);
         }
 
-        .cards:active {
-            animation: shake 0.5s ease-in-out;
-        }
-
-        .cards:hover {
-            transform: rotate(0deg) scale(1.02);
-            box-shadow: 20px 20px 0 #f2c5c5;
-        }
-        .banner {
+        .bullet::before {
+            content: "";
             position: absolute;
-            /* top: 3px; */
-            bottom: 3px;
-            right: -95px;
-            background: #000;
-            color: #fff;
-            padding: 15px;
-            width: 350px;
-            text-align: center;
-            transform: rotate(135deg);
-            font-weight: bold;
-            font-size: 18px;
-            letter-spacing: 2px;
-            overflow: hidden;
-            transition: background 0.5s ease;
-        }
-        .banner-text {
-            display: inline-block;
-            transition: opacity 0.5s ease, transform 0.5s ease;
-            width: 100%;
-            position: absolute;
-            left: 13%;
-            top: 50%;
-            transform: translateY(-50%) translateX(-25%) rotate(180deg);
-        }
-        .banner:hover .banner-text:first-child {
-            opacity: 0;
-            transform: translateX(80%) translateY(-80%);
-        }
-        .banner:hover .banner-text:last-child {
-            opacity: 1;
-            transform: translateX(-40%);
-        }
-        .banner-text:last-child {
-            opacity: 0;
-            transform: translateY(60%);
-        }
-        .banner:hover {
-            background: red;
-        }
-        .cards__title {
-            font-size: 24px;
-            font-weight: 700;
-            color: #000;
-            text-transform: uppercase;
-            margin-bottom: 10px;
-            display: block;
-            border-bottom: 2px solid #000;
-            width: 50%;
-            /* or any other percentage or pixel value */
-        }
-        .cards__subtitle {
-            font-size: 16px;
-            line-height: 1.4;
-            color: #333;
-            margin-bottom: 20px;
-            padding-bottom: 10px;
+            left: 0;
+            top: .55em;
+            width: 7px;
+            height: 7px;
+            border-radius: 2px;
+            background: var(--accent);
         }
 
-        hr {
-            border: none;
-            border-top: 5px dotted #f2c5c5;
-        }
-
-        .download-button {
-            position: absolute;
-            right: 5%;
-            bottom: 8%;
-            border-width: 1px;
-            color: rgb(19, 19, 19);
-            font-size: 15px;
+        .bullet b {
+            color: var(--ink);
             font-weight: 600;
-            border-radius: 4px;
-            z-index: 1;
         }
 
-        .download-button .docs {
+        /* marquee */
+        .marquee {
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+        }
+
+        .marquee__track {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            min-height: 40px;
-            padding: 0 10px;
-            border-radius: 4px;
-            z-index: 1;
-            background-color: #ffffff;
-            border: solid 1px #e8e8e82d;
-            transition: all 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+            gap: 1rem;
+            width: max-content;
+            animation: scroll 80s linear infinite;
         }
 
-        .download-button:hover {
-            box-shadow: rgba(233, 233, 233, 0.555) 0px 54px 55px,
-                rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px,
-                rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+        .marquee:hover .marquee__track {
+            animation-play-state: paused;
         }
 
-        .download {
+        @keyframes scroll {
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* reveal on scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
+        }
+
+        .reveal.in {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* nav */
+        .nav-link {
+            position: relative;
+            color: var(--ink-soft);
+            font-size: .9rem;
+            font-weight: 500;
+            transition: color .25s ease;
+        }
+
+        .nav-link::after {
+            content: "";
             position: absolute;
-            inset: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            max-width: 90%;
-            margin: 0 auto;
-            z-index: -1;
-            border-radius: 0px 0px 4px 4px;
-            transform: translateY(0%);
-            background-color: #f2c5c5;
-            border: solid 1px #f9b6b6;
-            transition: all 0.5s cubic-bezier(0.77, 0, 0.175, 1);
-            cursor: pointer;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width .3s ease;
         }
 
-        .download-button:hover .download {
-            transform: translateY(100%);
+        .nav-link:hover {
+            color: var(--ink);
         }
 
-        .download svg polyline,
-        .download svg line {
-            animation: docs 1s infinite;
+        .nav-link:hover::after {
+            width: 100%;
         }
 
-        @keyframes docs {
-            0% {
-                transform: translateY(0%);
+        .hero-grid-bg {
+            background-image:
+                radial-gradient(circle at 1px 1px, rgba(250, 255, 105, .07) 1px, transparent 0);
+            background-size: 26px 26px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
             }
 
-            50% {
-                transform: translateY(-15%);
-            }
-
-            100% {
-                transform: translateY(0%);
+            html {
+                scroll-behavior: auto;
             }
         }
-
     </style>
 </head>
 
-<body class="bg-gray-100">
-    <div class="container mx-auto p-6 md:p-10">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="md:col-span-1">
-                <div class="cards bg-white rounded-lg shadow-md p-6">
-                    <div class="flex justify-center mb-4">
-                        <img src="img/profile_pic_250.jpg" alt="Profile Picture" class="rounded-full" width="250">
-                    </div>
-                    <!-- <div class="banner">
-                        <span class="banner-text">Download CV</span>
-                        <span class="banner-text">JOIN US</span>
-                      </div> -->
-                    <span class="cards__title">Balázs Járó</span>
-                    <span class="cards__subtitle">Senior Data Engineer</span>
-                    <div class="border-t border-gray-200 pt-4 mt-4">
-                    <h3 class="text-md font-semibold text-gray-700 mb-2">Contact</h3>                    
-                        <p class="text-gray-600 mb-1"><i class="fa-solid fa-paper-plane fa-lg"
-                                style="padding: 5%;"></i>jarobalazs@gmail.com
-                        </p>
-                        <p class="text-gray-600 mb-1"><i class="fa-solid fa-mobile-screen-button fa-lg"
-                                style="padding: 5%;"></i>+36-30-757-1638</p>
-                        <p class=" text-gray-600"><i class="fa-solid fa-location-dot fa-lg"
-                                style="padding: 5%;"></i>Budapest IX.</p>
-                    </div>
-                    <a href="balazs_jaro_cv.pdf">
-                    <button class="download-button"">
-                        <div class="docs">
-                          <svg
-                            viewBox="0 0 24 24"
-                            width="20"
-                            height="20"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            fill="none"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            class="css-i6dzq1"
-                          >
-                            <path
-                              d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
-                            ></path>
-                            <polyline points="14 2 14 8 20 8"></polyline>
-                            <line x1="16" y1="13" x2="8" y2="13"></line>
-                            <line x1="16" y1="17" x2="8" y2="17"></line>
-                            <polyline points="10 9 9 9 8 9"></polyline>
-                          </svg>
-                          Download CV
-                        </div>
-                        <div class="download">
-                          <svg
-                            viewBox="0 0 24 24"
-                            width="24"
-                            height="24"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            fill="none"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            class="css-i6dzq1"
-                          >
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                            <polyline points="7 10 12 15 17 10"></polyline>
-                            <line x1="12" y1="15" x2="12" y2="3"></line>
-                          </svg>
-                        </div>
-                      </button>
+<body>
+    <!-- ===================== NAV ===================== -->
+    <header class="sticky top-0 z-50 backdrop-blur-md"
+        style="background:rgba(12,14,13,.75);border-bottom:1px solid var(--line)">
+        <nav class="max-w-6xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
+            <a href="#top" class="flex items-center gap-2.5 group">
+                <span
+                    class="grid place-items-center w-9 h-9 rounded-xl font-extrabold text-sm transition-transform group-hover:-rotate-6"
+                    style="background:var(--accent);color:#0c0e0d">BJ</span>
+                <span class="font-semibold tracking-tight">Balázs Járó</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#stack" class="nav-link">Stack</a>
+                <a href="#education" class="nav-link">Education</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="card">
+                    <a href="https://linkedin.com/in/balazs-jaro" target="_blank" rel="noopener" class="social-link2">
+                        <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 448 512" fill="#fff"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"></path></svg>
                     </a>
                 </div>
-                
+                <!-- <a href="https://linkedin.com/in/balazs-jaro" target="_blank" rel="noopener"
+                    class="grid place-items-center w-9 h-9 rounded-xl text-base transition-colors"
+                    style="border:1px solid var(--line);color:var(--ink-soft)"
+                    onmouseover="this.style.color='var(--accent)';this.style.borderColor='var(--accent-line)'"
+                    onmouseout="this.style.color='var(--ink-soft)';this.style.borderColor='var(--line)'"
+                    aria-label="LinkedIn profile">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a> -->
+                <a href="balazs_jaro_cv.pdf" class="btn btn-primary !py-2 !px-4 text-sm">
+                    <i class="fa-solid fa-arrow-down"></i> Download CV
+                </a>
             </div>
+        </nav>
+    </header>
 
-            <div class="md:col-span-2 space-y-8">
-                <div class="card bg-white rounded-lg shadow-md p-8">
-                    <span class="card__title">CAREER SUMMARY</span>
-                    <p class="text-gray-700 leading-relaxed" style="text-align:justify">As a Senior Data Engineer, I
-                        specialize in
-                        designing and
-                        implementing scalable data solutions, optimizing ETL processes, and integrating cloud-based
-                        analytics platforms. My experience spans multiple industries, leveraging modern data
-                        technologies to enhance efficiency, data quality, and
-                        business insights. I’m passionate about building efficient, high-quality data solutions that
-                        drive business success. Open to networking, collaborations, and discussions on data engineering
-                        best practices.
+    <main id="top">
+        <!-- ===================== HERO ===================== -->
+        <section class="hero-grid-bg">
+            <div class="max-w-6xl mx-auto px-5 md:px-8 pt-16 md:pt-24 pb-16">
+                <div class="grid md:grid-cols-[1.4fr_1fr] gap-12 items-center">
+                    <div class="reveal">
+                        <span class="eyebrow mb-6">Senior Data Engineer · Budapest</span>
+                        <h1 class="font-extrabold tracking-tight leading-[1.04] mt-5"
+                            style="font-size:clamp(2.6rem,6vw,4.6rem)">
+                            Building reliable<br>
+                            <span style="color:var(--accent)">data platforms</span><br>
+                            that drive decisions.
+                        </h1>
+                        <p class="mt-6 text-lg max-w-xl" style="color:var(--ink-soft)">
+                            I design and ship scalable data solutions — from ETL pipelines and
+                            cloud warehouses to analytics dashboards — turning messy data into
+                            trusted business insight.
+                        </p>
+                        <div class="mt-9 flex flex-wrap gap-3">
+                            <a href="#experience" class="btn btn-primary">
+                                View experience <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </a>
+                            <a href="#contact" class="btn btn-ghost">
+                                Get in touch
+                            </a>
+                        </div>
+                        <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm"
+                            style="color:var(--ink-soft)">
+                            <span class="flex items-center gap-2"><i class="fa-solid fa-circle-check"
+                                    style="color:var(--accent)"></i> AWS Certified Cloud Practitioner</span>
+                            <span class="flex items-center gap-2"><i class="fa-solid fa-circle-check"
+                                    style="color:var(--accent)"></i> 5+ years in BI &amp; Data Engineering</span>
+                        </div>
+                    </div>
+
+                    <div class="reveal flex justify-center md:justify-end">
+                        <div class="relative">
+                            <div class="absolute -inset-4 rounded-[28px] -z-10"
+                                style="background:radial-gradient(circle at 30% 20%, var(--accent-soft), transparent 70%);border:1px solid var(--accent-line)">
+                            </div>
+                            <div class="surface p-3 rounded-[24px]">
+                                <img src="img/profile_pic.jpg" alt="Portrait of Balázs Járó"
+                                    class="rounded-[16px] w-[260px] h-[300px] object-cover" width="260" height="300">
+                            </div>
+                            <div class="surface absolute -bottom-5 -left-5 px-4 py-3 rounded-2xl shadow-sm">
+                                <p class="mono text-xs" style="color:var(--ink-soft)">currently @</p>
+                                <p class="font-bold" style="color:var(--accent)">Supercharge</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== MARQUEE / STACK STRIP ===================== -->
+        <section class="py-7 border-y" style="border-color:var(--line);background:var(--bg-card)">
+            <p class="text-center eyebrow justify-center mb-5" style="color:var(--ink-soft)">Tools I work with daily</p>
+            <div class="marquee">
+                <div class="marquee__track" id="marquee"></div>
+            </div>
+        </section>
+
+        <!-- ===================== ABOUT ===================== -->
+        <section id="about" class="max-w-6xl mx-auto px-5 md:px-8 py-20 md:py-28">
+            <div class="grid md:grid-cols-[0.8fr_1.2fr] gap-12">
+                <div class="reveal">
+                    <span class="eyebrow">About</span>
+                    <h2 class="font-extrabold tracking-tight mt-4" style="font-size:clamp(1.8rem,3.5vw,2.6rem)">
+                        Turning data into momentum.
+                    </h2>
+                </div>
+                <div class="reveal">
+                    <p class="text-lg leading-relaxed" style="color:var(--ink-soft)">
+                        As a Senior Data Engineer, I specialize in designing and implementing scalable
+                        data solutions, optimizing ETL processes, and integrating cloud-based analytics
+                        platforms. My experience spans multiple industries, leveraging modern data
+                        technologies to enhance efficiency, data quality, and business insight.
+                    </p>
+                    <p class="text-lg leading-relaxed mt-5" style="color:var(--ink-soft)">
+                        I'm passionate about building efficient, high-quality data solutions that drive
+                        business success — and always open to networking, collaboration, and discussions
+                        on data engineering best practices.
+                    </p>
+                    <div class="grid grid-cols-3 gap-4 mt-10">
+                        <div class="surface p-5 rounded-2xl">
+                            <p class="font-extrabold text-3xl" style="color:var(--accent)">5+</p>
+                            <p class="text-sm mt-1" style="color:var(--ink-soft)">Years in data</p>
+                        </div>
+                        <div class="surface p-5 rounded-2xl">
+                            <p class="font-extrabold text-3xl" style="color:var(--accent)">3</p>
+                            <p class="text-sm mt-1" style="color:var(--ink-soft)">Cloud platforms</p>
+                        </div>
+                        <div class="surface p-5 rounded-2xl">
+                            <p class="font-extrabold text-3xl" style="color:var(--accent)">5</p>
+                            <p class="text-sm mt-1" style="color:var(--ink-soft)">Roles delivered</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== EXPERIENCE ===================== -->
+        <section id="experience" class="py-20 md:py-28" style="background:var(--bg-card)">
+            <div class="max-w-6xl mx-auto px-5 md:px-8">
+                <div class="reveal max-w-2xl mb-14">
+                    <span class="eyebrow">Experience</span>
+                    <h2 class="font-extrabold tracking-tight mt-4" style="font-size:clamp(1.8rem,3.5vw,2.6rem)">
+                        A track record across the data lifecycle.
+                    </h2>
+                </div>
+
+                <div class="timeline space-y-10">
+
+                    <!-- Supercharge -->
+                    <article class="t-node reveal">
+                        <div class="surface surface-hover p-6 md:p-8">
+                            <div class="flex flex-wrap justify-between items-baseline gap-2">
+                                <h3 class="text-2xl font-extrabold tracking-tight">Supercharge</h3>
+                                <span class="mono text-sm" style="color:var(--ink-soft)">Nov 2023 — Present · 1 yr 5
+                                    mos</span>
+                            </div>
+                            <p class="font-semibold mt-1" style="color:var(--accent)">Senior Data Engineer</p>
+
+                            <div class="mt-6 space-y-1">
+                                <p class="bullet"><b>ETL &amp; Data Pipelines</b> — Implemented <b>Dagster</b> as a
+                                    modern ETL tool, streamlining workflows across projects, with automated ingestion
+                                    pipelines on <b>Snowflake</b>, <b>BigQuery</b>, and <b>AWS S3</b> for real-time
+                                    integration.</p>
+                                <p class="bullet"><b>Cloud &amp; Data Warehousing</b> — Built robust, multi-layered data
+                                    warehouses in <b>AWS PostgreSQL RDS</b>, <b>Snowflake</b>, and <b>BigQuery</b>;
+                                    designed migration strategies with <b>Azure Cosmos DB</b> and <b>Data
+                                        Factory</b>.</p>
+                                <p class="bullet"><b>Transformation &amp; Analytics</b> — Integrated <b>dbt</b> for
+                                    consistent modeling and deployed dashboards via <b>AWS QuickSight</b> and
+                                    <b>Superset</b>.</p>
+                                <p class="bullet"><b>Data Quality &amp; Testing</b> — Established a validation framework
+                                    with <b>Great Expectations</b> and built unit-testing solutions for accuracy.</p>
+                                <p class="bullet"><b>Infrastructure as Code</b> — Leveraged <b>Bicep</b> in Azure for
+                                    scalable, maintainable cloud resources.</p>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2 mt-6">
+                                <span class="chip">Dagster</span><span class="chip">dbt</span><span
+                                    class="chip">Snowflake</span><span class="chip">BigQuery</span><span
+                                    class="chip">AWS</span><span class="chip">Azure</span><span
+                                    class="chip">Superset</span><span class="chip">Great Expectations</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- AutoWallis -->
+                    <article class="t-node reveal">
+                        <div class="surface surface-hover p-6 md:p-8">
+                            <div class="flex flex-wrap justify-between items-baseline gap-2">
+                                <h3 class="text-2xl font-extrabold tracking-tight">AutoWallis Group</h3>
+                                <span class="mono text-sm" style="color:var(--ink-soft)">Apr 2023 — Nov 2023 · 8
+                                    mos</span>
+                            </div>
+                            <p class="font-semibold mt-1" style="color:var(--accent)">Senior BI Developer</p>
+
+                            <div class="mt-6 space-y-1">
+                                <p class="bullet"><b>BI Strategy &amp; Development</b> — Assessed and implemented
+                                    business intelligence solutions to support data-driven decision-making.</p>
+                                <p class="bullet"><b>Cloud Data Management</b> — Designed integrations, storage models,
+                                    and ETL workflows using <b>Azure SQL Server</b>, <b>Data Factory</b>, and <b>Blob
+                                        Storage</b>.</p>
+                                <p class="bullet"><b>Data Visualization</b> — Developed interactive <b>Power BI</b>
+                                    dashboards enabling advanced reporting and analytics.</p>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2 mt-6">
+                                <span class="chip">Azure SQL</span><span class="chip">Data Factory</span><span
+                                    class="chip">Power BI</span><span class="chip">Tableau</span><span
+                                    class="chip">Redshift</span><span class="chip">Talend</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Starschema -->
+                    <article class="t-node reveal">
+                        <div class="surface surface-hover p-6 md:p-8">
+                            <div class="flex flex-wrap justify-between items-baseline gap-2">
+                                <h3 class="text-2xl font-extrabold tracking-tight">Starschema Ltd.</h3>
+                                <span class="mono text-sm" style="color:var(--ink-soft)">2020 — 2023</span>
+                            </div>
+                            <p class="font-semibold mt-1" style="color:var(--accent)">BI &amp; Data Engineering
+                                Roles</p>
+
+                            <!-- sub role 1 -->
+                            <div class="mt-6 pl-4 border-l-2" style="border-color:var(--accent-line)">
+                                <div class="flex flex-wrap justify-between items-baseline gap-2">
+                                    <h4 class="font-bold">BI Developer</h4>
+                                    <span class="mono text-xs" style="color:var(--ink-soft)">May 2022 — Apr 2023 · 11
+                                        mos</span>
+                                </div>
+                                <div class="mt-3 space-y-1">
+                                    <p class="bullet"><b>BI Development &amp; Automation</b> — Built and optimized ETL
+                                        workflows and transformations with <b>Python</b> and <b>SQL</b>.</p>
+                                    <p class="bullet"><b>End-to-End Delivery</b> — Designed, implemented, and tested BI
+                                        solutions to customer requirements through to production.</p>
+                                    <p class="bullet"><b>Data Management</b> — Planned and implemented collection,
+                                        storage, and processing solutions improving availability and accuracy.</p>
+                                </div>
+                            </div>
+
+                            <!-- sub role 2 -->
+                            <div class="mt-6 pl-4 border-l-2" style="border-color:var(--accent-line)">
+                                <div class="flex flex-wrap justify-between items-baseline gap-2">
+                                    <h4 class="font-bold">Database Administrator</h4>
+                                    <span class="mono text-xs" style="color:var(--ink-soft)">Jun 2021 — May 2022 · 1
+                                        yr</span>
+                                </div>
+                                <div class="mt-3 space-y-1">
+                                    <p class="bullet"><b>Data Warehouse Management</b> — Administered <b>PostgreSQL</b>,
+                                        <b>Redshift</b>, and other systems for optimal performance.</p>
+                                    <p class="bullet"><b>ETL Optimization</b> — Monitored and improved workflows for
+                                        efficient ingestion and transformation.</p>
+                                    <p class="bullet"><b>L3 Support</b> — Troubleshot complex database, ETL, and
+                                        reporting issues; managed versioning via <b>GitHub</b> and AWS integration.</p>
+                                </div>
+                            </div>
+
+                            <!-- sub role 3 -->
+                            <div class="mt-6 pl-4 border-l-2" style="border-color:var(--accent-line)">
+                                <div class="flex flex-wrap justify-between items-baseline gap-2">
+                                    <h4 class="font-bold">Business Intelligence Support</h4>
+                                    <span class="mono text-xs" style="color:var(--ink-soft)">Sep 2020 — Jun 2021 · 10
+                                        mos</span>
+                                </div>
+                                <div class="mt-3 space-y-1">
+                                    <p class="bullet"><b>Data Quality</b> — Monitored and resolved data inconsistencies
+                                        with BI teams.</p>
+                                    <p class="bullet"><b>L2 Support</b> — Managed tickets and resolved database, ETL, and
+                                        reporting errors promptly.</p>
+                                    <p class="bullet"><b>Cross-Functional Comms</b> — Bridged technical and business
+                                        teams with international collaboration on system performance.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2 mt-6">
+                                <span class="chip">PostgreSQL</span><span class="chip">Redshift</span><span
+                                    class="chip">Greenplum</span><span class="chip">Talend</span><span
+                                    class="chip">HVR</span><span class="chip">Tableau</span><span
+                                    class="chip">Python</span><span class="chip">SQL</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== STACK ===================== -->
+        <section id="stack" class="max-w-6xl mx-auto px-5 md:px-8 py-20 md:py-28">
+            <div class="reveal max-w-2xl mb-12">
+                <span class="eyebrow">Technical Stack</span>
+                <h2 class="font-extrabold tracking-tight mt-4" style="font-size:clamp(1.8rem,3.5vw,2.6rem)">
+                    The toolkit behind the work.
+                </h2>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="surface surface-hover p-6 reveal">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="grid place-items-center w-10 h-10 rounded-xl"
+                            style="background:var(--accent);color:#0c0e0d"><i class="fa-solid fa-cloud"></i></span>
+                        <h3 class="font-bold">Cloud Platforms</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="chip">Google Cloud</span>
+                        <span class="chip">Azure</span>
+                        <span class="chip">AWS</span>
+                    </div>
+                </div>
+                <div class="surface surface-hover p-6 reveal">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="grid place-items-center w-10 h-10 rounded-xl"
+                            style="background:var(--accent);color:#0c0e0d"><i class="fa-solid fa-database"></i></span>
+                        <h3 class="font-bold">Data Stores</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="chip">BigQuery</span>
+                        <span class="chip">PostgreSQL</span>
+                        <span class="chip">Snowflake</span>
+                        <span class="chip">Duckdb</span>
+                        <span class="chip">Dataverse</span>
+                        <span class="chip">Databricks</span>
+                        <span class="chip">SQL Server</span>
+                        <span class="chip">Clickhouse</span>
+                        <span class="chip">Redshift</span>
+                    </div>
+                </div>
+                <div class="surface surface-hover p-6 reveal">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="grid place-items-center w-10 h-10 rounded-xl"
+                            style="background:var(--accent);color:#0c0e0d"><i class="fa-solid fa-diagram-project"></i></span>
+                        <h3 class="font-bold">ETL &amp; Pipelines</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="chip">Python</span>
+                        <span class="chip">SQL</span>
+                        <span class="chip">Dagster</span>
+                        <span class="chip">Airflow</span>
+                        <span class="chip">dbt</span>
+                        <span class="chip">dlt</span>
+                        <span class="chip">Data Factory</span>
+                        <span class="chip">Talend</span>
+                        <span class="chip">Great Expectations</span>
+                        <span class="chip">N8n</span>
+                    </div>
+                </div>
+                <div class="surface surface-hover p-6 reveal">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="grid place-items-center w-10 h-10 rounded-xl"
+                            style="background:var(--accent);color:#0c0e0d"><i class="fa-solid fa-chart-column"></i></span>
+                        <h3 class="font-bold">BI &amp; Visualization</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="chip">Power BI</span>
+                        <span class="chip">Superset</span>
+                        <span class="chip">Tableau</span>
+                        <span class="chip">Looker</span>
+                        <span class="chip">QuickSight</span>
+                    </div>
+                </div>
+                <div class="surface surface-hover p-6 reveal">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="grid place-items-center w-10 h-10 rounded-xl"
+                            style="background:var(--accent);color:#0c0e0d"><i class="fa-solid fa-robot"></i></span>
+                        <h3 class="font-bold">AI Engineering</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="chip">OpenAI</span>
+                        <span class="chip">Ollama</span>
+                        <span class="chip">Langfuse</span>
+                        <span class="chip">Langchain</span>
+                        <span class="chip">Claude Code</span>
+                        <span class="chip">Opencode</span>
+                    </div>
+                </div>
+                <div class="surface surface-hover p-6 reveal">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="grid place-items-center w-10 h-10 rounded-xl"
+                            style="background:var(--accent);color:#0c0e0d"><i class="fa-solid fa-gears"></i></span>
+                        <h3 class="font-bold">Infra &amp; Automation</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="chip">GitLab</span>
+                        <span class="chip">GitHub</span>
+                        <span class="chip">CI/CD</span>
+                        <span class="chip">Docker</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== EDUCATION + SKILLS ===================== -->
+        <section id="education" class="py-20 md:py-28" style="background:var(--bg-card)">
+            <div class="max-w-6xl mx-auto px-5 md:px-8 grid md:grid-cols-2 gap-14">
+                <!-- Education -->
+                <div class="reveal">
+                    <span class="eyebrow">Education</span>
+                    <h2 class="font-extrabold tracking-tight mt-4 mb-8"
+                        style="font-size:clamp(1.6rem,3vw,2.2rem)">Academic background.</h2>
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <span class="mono text-sm pt-1 shrink-0"
+                                style="color:var(--accent)">2016—20</span>
+                            <div>
+                                <h3 class="font-bold">Mechatronics Engineer, BSc</h3>
+                                <p class="text-sm" style="color:var(--ink-soft)">University of Pannonia · Engineer in
+                                    Mechatronics</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <span class="mono text-sm pt-1 shrink-0"
+                                style="color:var(--accent)">2011—15</span>
+                            <div>
+                                <h3 class="font-bold">Economics in Tourism &amp; Catering, BA</h3>
+                                <p class="text-sm" style="color:var(--ink-soft)">University of Pannonia · Economist</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <span class="mono text-sm pt-1 shrink-0"
+                                style="color:var(--accent)">2006—11</span>
+                            <div>
+                                <h3 class="font-bold">English Language &amp; IT Class</h3>
+                                <p class="text-sm" style="color:var(--ink-soft)">Lóczy Lajos Highschool · Graduation
+                                    Certificate</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills -->
+                <div class="reveal">
+                    <span class="eyebrow">Skills &amp; Certifications</span>
+                    <h2 class="font-extrabold tracking-tight mt-4 mb-8"
+                        style="font-size:clamp(1.6rem,3vw,2.2rem)">Beyond the stack.</h2>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-language"
+                                style="color:var(--accent)"></i> English — Fluent</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-language"
+                                style="color:var(--accent)"></i> German — Passive</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-id-card"
+                                style="color:var(--accent)"></i> Driving licence — Category B</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-certificate"
+                                style="color:var(--accent)"></i> ECDL Certificate</li>
+                        <li class="flex items-center gap-3"><i class="fa-brands fa-aws"
+                                style="color:var(--accent)"></i> AWS Certified Cloud Practitioner</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== CONTACT / CTA ===================== -->
+        <section id="contact" class="max-w-6xl mx-auto px-5 md:px-8 py-20 md:py-28">
+            <div class="reveal rounded-[28px] p-10 md:p-16 text-center relative overflow-hidden"
+                style="background:var(--accent);color:#0c0e0d">
+                <div class="absolute inset-0 opacity-[0.06]"
+                    style="background-image:radial-gradient(circle at 1px 1px, #000 1px, transparent 0);background-size:24px 24px">
+                </div>
+                <div class="relative">
+                    <span class="eyebrow justify-center" style="color:#0c0e0d">Let's connect</span>
+                    <h2 class="font-extrabold tracking-tight mt-5 mx-auto max-w-2xl"
+                        style="font-size:clamp(1.9rem,4vw,3rem)">
+                        Have a data challenge worth solving?
+                    </h2>
+                    <p class="mt-4 text-lg max-w-xl mx-auto" style="color:#3a3d18">
+                        Open to networking, collaboration, and conversations on data engineering best
+                        practices. Let's talk.
+                    </p>
+                    <div class="mt-9 flex flex-wrap justify-center gap-3">
+                        <a href="mailto:jarobalazs@gmail.com" class="btn"
+                            style="background:#0c0e0d;color:var(--accent)">
+                            <i class="fa-solid fa-paper-plane"></i> jarobalazs@gmail.com
+                        </a>
+                        <a href="https://linkedin.com/in/balazs-jaro" target="_blank" rel="noopener" class="btn"
+                            style="background:transparent;color:#0c0e0d;border:1px solid rgba(12,14,13,.35)">
+                            <i class="fa-brands fa-linkedin-in"></i> LinkedIn
+                        </a>
+                        <!-- <a href="tel:+36307571638" class="btn"
+                            style="background:transparent;color:#0c0e0d;border:1px solid rgba(12,14,13,.35)">
+                            <i class="fa-solid fa-mobile-screen-button"></i> +36 30 757 1638
+                        </a> -->
+                        <a href="balazs_jaro_cv.pdf" class="btn"
+                            style="background:transparent;color:#0c0e0d;border:1px solid rgba(12,14,13,.35)">
+                            <i class="fa-solid fa-file-arrow-down"></i> Download CV
+                        </a>
+                    </div>
+                    <p class="mt-8 flex items-center justify-center gap-2 text-sm" style="color:#3a3d18">
+                        <i class="fa-solid fa-location-dot"></i> Budapest IX., Hungary
                     </p>
                 </div>
+            </div>
+        </section>
+    </main>
 
-                <div class="card bg-white rounded-lg shadow-md p-6">
-                    <span class="card__title">WORK EXPERIENCE</span>
-                    <div class="space-y-6">
-                        <div>
-                            <div class="flex justify-between items-end mb-3">
-                                <h3
-                                    class="text-xl font-extrabold text-gray-700 underline decoration-dotted underline-offset-4">
-                                    SUPERCHARGE</h3>
-                                <p class="text-gray-600 text-sm">Nov. 2023 - Present • 1 year 5 mons</p>
-                            </div>
-                            <h4 class="text-md font-semibold text-gray-700 mb-3">Senior Data Engineer</h4>
-                            <!-- <p class="text-gray-700 leading-relaxed">As a Senior Data Engineer, I specialize in
-                                designing and
-                                implementing scalable data solutions, optimizing ETL 
-                                processes, and integrating cloud-based analytics platforms. My experience spans multiple
-                                industries, leveraging
-                                modern data technologies to enhance efficiency, data quality, and business insights.</p> -->
-                            <p style="text-align:justify;">
-                                ✅<b>ETL & Data Pipelines</b> – Implemented <b>Dagster</b> as a modern ETL tool,
-                                streamlining data workflows across
-                                projects. Designed automated ingestion pipelines using <b>Snowflake</b>,
-                                <b>BigQuery</b>, and <b>AWS S3</b> to ensure
-                                real-time data integration.
-                                <br>✅<b>Cloud & Data Warehousing</b> – Built robust, multi-layered <b>data
-                                    warehouses</b>
-                                in <b>AWS PostgreSQL RDS</b>,
-                                <b>Snowflake</b>, and <b>BigQuery</b>, supporting scalable analytics architectures.
-                                Designed data migration strategies
-                                using <b>Azure Cosmos DB</b> and <b>Azure Data Factory</b>.
-                                <br>✅<b>Data Transformation & Analytics</b> – Integrated <b>DBT</b> for efficient
-                                data
-                                modeling, ensuring consistent and
-                                accurate business reporting. Deployed analytics dashboards using <b>AWS
-                                    Quicksight</b> and <b>Superset</b> for actionable
-                                insights.
-                                <br>✅<b>Data Quality & Testing</b> – Established a data validation framework with
-                                <b>Great Expectations</b>, enhancing data
-                                reliability across pipelines. Developed unit testing solutions to ensure accuracy
-                                and consistency in data workflows.
-                                <br>✅<b>Infrastructure as Code & Automation</b> – Leveraged <b>Bicep files</b> in
-                                Azure
-                                for Infrastructure as Code (IaC),
-                                improving scalability and maintainability of cloud resources.
-                            </p>
-                            <p class="text-gray-700 mt-4 mb-2">Technical Expertise:</p>
-                            <p>
-                                🔹Cloud Platforms: <b>Google Cloud Platform, AWS, Microsoft Azure</b>
-                                </br>🔹Databases: <b>BigQuery, SQL Server, PostgreSQL, Snowflake</b>
-                                </br>🔹ETL & Data Pipelines: <b>Data Factory, Dagster, dbt, Python, SQL</b>
-                                </br>🔹BI & Visualization: <b>AWS QuickSight, Apache Superset, Power BI</b>
-                                </br>🔹Data Governance: <b>Fault detection, data validation, and process</b></p>
-                        </div>
-                        <hr class="border-gray-200 m-10">
-                        <div>
-                            <div class="flex justify-between items-end mb-2">
-                                <h3
-                                    class="text-xl font-extrabold text-gray-700 underline decoration-dotted underline-offset-4">
-                                    AUTOWALLIS GROUP</h3>
-                                <p class="text-gray-600 text-sm">Apr. 2023 - Nov. 2023 • 8 mons</p>
-                            </div>
-                            <h4 class="text-md font-semibold text-gray-700 mb-3">Senior BI Developer</h4>
-                            <p>At AutoWallis Group, I was responsible for the
-                                <b>evaluation and
-                                    development of BI requirements</b>, ensuring effective
-                                data integration and visualization strategies. My responsibilities included:
-                            </p>
-                            <br>✅<b>BI Strategy & Development</b> – Assessed and implemented <b>business
-                                intelligence
-                                solutions</b> to support
-                            data-driven decision-making.
-                            <br>✅<b>Cloud Data Management</b> – Designed and managed <b>data integrations, storage
-                                models, and ETL workflows</b> using
-                            <b>Microsoft Azure SQL Server, Data Factory, and Blob Storage</b>.
-                            <br>✅<b>Data Visualization</b> – Developed <b>interactive Power BI dashboards</b>,
-                            enabling advanced reporting and analytics.
-
-                            <p class="text-gray-700 mt-4 mb-2">Technical Expertise:</p>
-                            <p>
-                                🔹Cloud Platforms: <b>AWS, Microsoft Azure</b>
-                                </br>🔹Databases: <b>SQL Server, PostgreSQL, Redshift, MySQL, Greenplum</b>
-                                </br>🔹ETL & Data Pipelines: <b>Azure Data Factory, Talend, HVR, Python, SQL</b>
-                                </br>🔹BI & Visualization: <b>Power BI, Tableau</b>
-                                </br>🔹Data Governance: <b>Fault detection, data validation, and process automation</b>
-                            </p>
-                        </div>
-                        <hr class="border-gray-200 m-10">
-                        <div>
-                            <div class="flex justify-between items-end mb-2">
-                                <h3
-                                    class="text-xl font-extrabold text-gray-700 underline decoration-dotted underline-offset-4">
-                                    STARSCHEMA LTD. – BI & Data Engineering
-                                    Roles</h3>
-                                <p class="text-gray-600 text-sm">2020 – 2023</p>
-                            </div>
-                            <div class="flex justify-between items-end mb-2">
-                                <h4 class="text-md font-semibold text-gray-700 mb-3">BI Developer</h4>
-                                <p class="text-gray-600 text-sm">May. 2022 - Apr. 2023 • 11 mons</p>
-                            </div>
-                            <p>As a <b>BI Developer</b>, I was responsible for designing and implementing <b>business intelligence solutions</b>, focusing on <b>data pipeline development, ETL processes, and analytics</b>. My key contributions included: </p>
-                        <br>✅ <b>BI Development & Automation</b> – Developed and optimized <b>ETL workflows</b> and <b>data transformation processes</b> using <b>Python and SQL</b>.  
-
-                        <br>✅ <b>End-to-End Solution Implementation</b> – Designed, implemented, and tested <b>BI solutions</b> based on customer requirements, ensuring a seamless transition to production.  
-                            
-                        <br>✅ <b>Data Management & Integration</b> – Assessed, planned, and implemented <b>data collection, storage, and processing solutions</b> to improve data availability and accuracy.  
-                            
-                        <br>✅ <b>Technical Documentation & Knowledge Sharing</b> – Provided <b>comprehensive documentation and knowledge transfer</b> to operational teams, supporting long-term system maintenance.
-                        </div>
-                        <hr class="border-gray-200 m-10">
-                        <div>
-                            <div class="flex justify-between items-end mb-2">
-                                <h4 class="text-md font-semibold text-gray-700 mb-3">Database administrator</h4>
-                                <p class="text-gray-600 text-sm">Jun. 2021 - May. 2022 • 1 year</p>
-                            </div>
-                            <p>In my role as a <b>Database Administrator</b>, I managed the <b>operation and optimization of data warehouses</b>, supporting ETL tools, reporting solutions, and overall data infrastructure. My responsibilities included:</p>
-                            <br>✅ <b>Data Warehouse Management</b> – Administered <b>PostgreSQL, Redshift</b>, and other database systems to ensure optimal performance and availability.  
-
-                            <br>✅ <b>ETL & Data Processing Optimization</b> – Monitored and improved <b>ETL workflows</b> enhancing efficiency in data ingestion and transformation processes.  
-                            
-                            <br>✅ <b>Technical Support & Issue Resolution</b> – Provided <b>L3-level support</b> troubleshooting complex <b>database, ETL, and reporting issues</b> for internal teams and end users.  
-                            
-                            <br>✅ <b>Version Control & Infrastructure Management</b> – Maintained database versioning using <b>GitHub</b> managed database permissions, and implemented best practices for data security and governance.  
-                            
-                            <br>✅ <b>Cloud & Automation</b> – Worked with <b>AWS services</b>, ensuring seamless integration and scalability of cloud-based data solutions.  
-                        </div>
-                        <hr class="border-gray-200 m-10">
-                        <div>
-                            <div class="flex justify-between items-end mb-2">
-                                <h4 class="text-md font-semibold text-gray-700 mb-3">Business Intelligence Support</h4>
-                                <p class="text-gray-600 text-sm">Sep. 2020 - Jun. 2021 • 10 mons</p>
-                            </div>
-                            <p">As part of the <b>BI Support Team</b>, I played a key role in ensuring data integrity, system reliability, and proactive issue resolution for BI operations. My main tasks included:</p>
-                            <br>✅ <b>Data Quality & Discrepancy Detection</b> – Monitored and analyzed <b>data inconsistencies</b>, assisting BI teams in troubleshooting and resolving data issues.  
-
-                            <br>✅ <b>Technical Support & Troubleshooting</b> – Provided <b>L2-level support</b>, managing support tickets and ensuring prompt resolution of <b>database, ETL, and reporting errors</b>.  
-                            
-                            <br>✅ <b>Server & Database Monitoring</b> – Supervised <b>server, database, and data loading processes</b>, collaborating with international teams to maintain system performance.  
-                            
-                            <br>✅ <b>Cross-Functional Communication</b> – Acted as a bridge between <b>technical and business teams</b>, ensuring proactive issue resolution and clear communication.  
-                            
-                            <br>✅ <b>BI & ETL Tools</b> – Worked with <b>Tableau, Talend, HVR, MySQL, Pivotal Greenplum</b>, and Excel for data processing and reporting.
-                            
-                            <p class="text-gray-700 mt-4 mb-2">Technical Expertise:</p>
-                            <p>
-                                🔹Cloud Platforms: <b>AWS</b>
-                                </br>🔹Databases: <b>PostgreSQL, Redshift, MySQL, Greenplum</b>
-                                </br>🔹ETL & Data Pipelines: <b>Talend, HVR, Python, SQL</b>
-                                </br>🔹BI & Visualization: <b>Tableau</b>
-                                </br>🔹Data Governance: <b>Fault detection, data validation, and process automation</b>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card bg-white rounded-lg shadow-md p-6">
-                    <span class="card__title">EDUCATION</span>
-                    <div class="grid grid-cols-1 md:grid-cols-1 gap-4">
-                        <div>
-                            <h3 class="text-lg font-semibold text-gray-700 mb-1">Mechatronics Engineer BSC • University
-                                of
-                                Pannonia</h3>
-                            <p class="text-gray-600 text-sm">2016 - 2020 • Bachelor‘s Degree, Engineer in Mechatronics
-                            </p>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-semibold text-gray-700 mb-1">Economics in Tourism and Catering BA •
-                                University of Pannonia</h3>
-                            <p class="text-gray-600 text-sm">2011 - 2015 • Bachelor‘s Degree, Economist in Tourism and
-                                Catering</p>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-semibold text-gray-700 mb-1">English Language and IT Class • Lóczy
-                                Lajos
-                                Highschool</h3>
-                            <p class="text-gray-600 text-sm">2006 - 2011 • Graduation Certificate</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card bg-white rounded-lg shadow-md p-6">
-                    <span class="card__title">SKILLS</span>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <ul class="list-disc list-inside text-gray-700">
-                            <li class="mb-1">English language (Fluent)</li>
-                            <li class="mb-1">German language (Passive)</li>
-                            <li class="mb-1">Driving license B category</li>
-                        </ul>
-                        <ul class="list-disc list-inside text-gray-700">
-                            <li>ECDL certificate</li>
-                            <li>AWS Certified Cloud Practitioner Certificate</li>
-                        </ul>
-                    </div>
-                </div>
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="border-t" style="border-color:var(--line)">
+        <div
+            class="max-w-6xl mx-auto px-5 md:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm"
+            style="color:var(--ink-soft)">
+            <p>© <span id="year"></span> Balázs Járó · Senior Data Engineer</p>
+            <div class="flex items-center gap-5">
+                <a href="https://linkedin.com/in/balazs-jaro" target="_blank" rel="noopener" class="nav-link">LinkedIn</a>
+                <a href="mailto:jarobalazs@gmail.com" class="nav-link" aria-label="Email">Email</a>
+                <a href="balazs_jaro_cv.pdf" class="nav-link">CV (PDF)</a>
+                <a href="#top" class="nav-link">Back to top ↑</a>
             </div>
         </div>
-    </div>
+    </footer>
+
+    <script>
+        // current year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // reveal on scroll
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('in');
+                    io.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+        // SVG logo map: tech label -> { src, hasText }
+        // hasText=true  → _text variant: SVG already contains the brand name, no extra label
+        // hasText=false → icon-only SVG: show icon + text label
+        const CHIP_LOGOS = {
+            'Python':          { src: 'img/logos_svg/python.svg',        hasText: false  },
+            'Dagster':         { src: 'img/logos_svg/dagster.svg',       hasText: false  },
+            'dbt':             { src: 'img/logos_svg/dbt.png',           hasText: false  },
+            'Snowflake':       { src: 'img/logos_svg/snowflake.svg',     hasText: false  },
+            'BigQuery':        { src: 'img/logos_svg/bigquery.svg',      hasText: false  },
+            'Google Cloud':    { src: 'img/logos_svg/google-cloud.svg',  hasText: false  },
+            'Tableau':         { src: 'img/logos_svg/tableau.svg',       hasText: false  },
+            'GitLab':          { src: 'img/logos_svg/gitlab.svg',        hasText: false  },
+            'Looker':          { src: 'img/logos_svg/looker.svg',        hasText: false  },
+            'AWS':             { src: 'img/logos_svg/aws.svg',                hasText: false },
+            'Azure':           { src: 'img/logos_svg/azure.svg',              hasText: false },
+            'PostgreSQL':      { src: 'img/logos_svg/postgresql.svg',         hasText: false },
+            'Power BI':        { src: 'img/logos_svg/powerbi.svg',            hasText: false },
+            'Superset':        { src: 'img/logos_svg/superset.svg',           hasText: false },
+            'GitHub':          { src: 'img/logos_svg/github.svg',             hasText: false },
+            'SQL Server':      { src: 'img/logos_svg/microsoft-sql-server.svg', hasText: false },
+            'Azure SQL':       { src: 'img/logos_svg/azure-sql-db.svg',       hasText: false },
+            'Data Factory':    { src: 'img/logos_svg/azure-data-factory.svg', hasText: false },
+            'Weaviate':        { src: 'img/logos_svg/weaviate.svg',           hasText: false },
+            'dlt':             { src: 'img/logos_svg/dlthub.svg',             hasText: true },
+            'Langfuse':             { src: 'img/logos_svg/langfuse.svg',             hasText: false },
+            'Ollama':             { src: 'img/logos_svg/ollama.svg',             hasText: false },
+            'Docker':             { src: 'img/logos_svg/docker.svg',             hasText: false },
+            'SQL Server':             { src: 'img/logos_svg/microsoft-sql-server.svg',             hasText: false },
+            'Claude Code':             { src: 'img/logos_svg/claude.svg',             hasText: false },
+            'SQL':             { src: 'img/logos_svg/sql.png',             hasText: false },
+            'Great Expectations':             { src: 'img/logos_svg/great_expectation.png',             hasText: false },
+            'HVR':             { src: 'img/logos_svg/hvr.png',             hasText: true },
+            'Talend':             { src: 'img/logos_svg/talend_text.png',             hasText: true },
+            'Redshift':             { src: 'img/logos_svg/redshift.png',             hasText: false },
+            'Greenplum':             { src: 'img/logos_svg/greenplum.png',             hasText: false },
+            'Langchain':             { src: 'img/logos_svg/langchain.svg',             hasText: false },
+            'QuickSight':             { src: 'img/logos_svg/quicksight.svg',             hasText: false },
+            'Opencode':             { src: 'img/logos_svg/opencode.svg',             hasText: false },
+            'Duckdb':             { src: 'img/logos_svg/duckdb.svg',             hasText: false },
+            'Clickhouse':             { src: 'img/logos_svg/clickhouse.svg',             hasText: false },
+            'Databricks':             { src: 'img/logos_svg/databricks.svg',             hasText: false },
+            'Airflow':             { src: 'img/logos_svg/airflow.svg',             hasText: false },
+            'OpenAI':             { src: 'img/logos_svg/openai.svg',             hasText: false },
+            'Dataverse':             { src: 'img/logos_svg/dataverse.svg',             hasText: false },
+            'N8n':             { src: 'img/logos_svg/n8n.svg',             hasText: false },
+        };
+
+        // build a chip HTML string for a given tech label
+        function chipHTML(label) {
+            const entry = CHIP_LOGOS[label];
+            if (entry) {
+                const img = `<img class="chip-logo" src="${entry.src}" alt="${label}">`;
+                return entry.hasText
+                    ? `<span class="chip">${img}</span>`
+                    : `<span class="chip">${img}${label}</span>`;
+            }
+            return `<span class="chip">${label}</span>`;
+        }
+
+        // build infinite marquee
+        const tools = ['OpenAI', 'Python', 'Langchain', 'SQL', 'Dagster', 'dbt', 'Snowflake', 'BigQuery', 'AWS', 'Azure', 'Google Cloud', 'PostgreSQL', 'Power BI', 'SQL Server', 'Claude Code', 'Superset', 'Data Factory', 'Looker', 'GitLab', 'Langfuse', 'Ollama', 'Docker', 'Opencode'];
+        const track = document.getElementById('marquee');
+        const make = () => tools.map(t => chipHTML(t)).join('');
+        track.innerHTML = make() + make(); // duplicate for seamless loop
+
+        // upgrade all static chips already in the DOM
+        document.querySelectorAll('.chip').forEach(el => {
+            const label = el.textContent.trim();
+            const entry = CHIP_LOGOS[label];
+            if (entry && !el.querySelector('img')) {
+                const img = `<img class="chip-logo" src="${entry.src}" alt="${label}">`;
+                el.innerHTML = entry.hasText ? img : `${img}${label}`;
+            }
+        });
+    </script>
 </body>
 
 </html>
