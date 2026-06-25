@@ -11,37 +11,33 @@
 ## Experience
 ### SUPERCHARGE
 **Senior Data Engineer**
-*Nov. 2023 - Present • 1 year 5 mons*
+*Nov. 2023 - Present • 2 years 7 mons*
 
-As a Senior Data Engineer, I specialize in designing and implementing scalable data solutions, optimizing ETL
-processes, and integrating cloud-based analytics platforms. My experience spans multiple industries, leveraging
-modern data technologies to enhance efficiency, data quality, and business insights.
+As a Senior Data Engineer, I design and deliver **end-to-end, production data and AI platforms** across multiple industries — gig marketplaces, cross-border energy trading, dental SaaS, airline catering, healthcare, and internal finance & people analytics. I work primarily on a modern **Dagster + dbt + BigQuery** stack on **Google Cloud Platform**, complemented by **dlt** for ingestion and **LangChain / LangGraph** agentic AI, alongside **Azure** (Functions, Logic Apps, SQL, Power Platform) for Microsoft-centric engagements. My focus is scalable ELT architecture, data quality, cloud-native orchestration, and increasingly **LLM/AI engineering**.
 
 ##### **Key Contributions & Projects:**
-✅ **ETL & Data Pipelines** – Implemented **Dagster** as a modern ETL tool, streamlining data workflows across
-projects. Designed automated ingestion pipelines using **Snowflake**, **BigQuery**, and **AWS S3** to ensure
-real-time data integration.
+✅ **Orchestration & ELT Pipelines** – Built and operated **Dagster**-orchestrated platforms across projects (Dagster Cloud and self-hosted on **GKE / Kubernetes**), using software-defined assets with explicit lineage, schedules, run-failure sensors, and retry policies. Engineered **incremental, watermark-based ingestion** from a broad set of sources — REST APIs (**HubSpot, Salesforce, Zendesk, Jira, Tempo, Empire, JAO, Google Ads**), **GA4** exports, **Google Sheets/Drive**, and unstructured **PDF/Excel** documents — using **dltHub** and custom config-driven ingestion frameworks.
 
-✅ **Cloud & Data Warehousing** – Built robust, multi-layered **data warehouses** in **AWS PostgreSQL RDS**,
-**Snowflake**, and **BigQuery**, supporting scalable analytics architectures. Designed data migration strategies
-using **Azure Cosmos DB** and **Azure Data Factory**.
+✅ **Cloud & Data Warehousing** – Designed multi-layered, **medallion-style data warehouses** (raw → staging → datamart/reports) in **BigQuery** and **PostgreSQL**, applying **Kimball dimensional modeling** (star schemas, surrogate keys), incremental materializations, **SCD Type-2** and point-in-time snapshot patterns.
 
-✅ **Data Transformation & Analytics** – Integrated **DBT** for efficient data modeling, ensuring consistent and
-accurate business reporting. Deployed analytics dashboards using **AWS Quicksight** and **Superset** for actionable
-insights.
+✅ **Data Transformation** – Used **dbt** for modular, tested, documented modeling, integrating dbt lineage into Dagster via custom translators; also delivered advanced analytics SQL including customer segmentation (NTILE/percentile ranking, lifecycle stages via LAG/LEAD) and marketing-attribution / funnel models.
 
-✅ **Data Quality & Testing** – Established a data validation framework with **Great Expectations**, enhancing data
-reliability across pipelines. Developed unit testing solutions to ensure accuracy and consistency in data workflows.
+✅ **AI / LLM Engineering** – Built a **production agentic text-to-SQL "AI Data Analyst"** on **LangChain** that lets business users query the finance warehouse from **Slack**: a self-correcting 4-tool agent (pgvector **RAG** over dbt metadata, fuzzy entity resolution, validated BigQuery execution, chart generation), deployed serverless on **Cloud Run**. Implemented a dbt-metadata **RAG pipeline** (OpenAI `text-embedding-3-large` → **pgvector** HNSW/halfvec), full **Langfuse** observability (tracing, managed prompts, feedback scoring), and SQL-injection-safe execution.
 
-✅ **Infrastructure as Code & Automation** – Leveraged **Bicep files** in Azure for Infrastructure as Code (IaC),
-improving scalability and maintainability of cloud resources.
+✅ **Data Quality & Testing** – Established data-quality frameworks with **dbt schema tests**, **Great Expectations**, source-freshness checks, ETL metadata/observability logging, and **pytest** unit tests — improving reliability and trust across pipelines.
+
+✅ **DevOps, CI/CD & IaC** – Implemented **GitLab CI/CD** (shared pipeline templates, lint stages, **semantic release**, code-quality reports, branch + production deployments), **Cloud Build → Cloud Run**, **Docker/BuildKit** images, and **Kubernetes** rollouts to GKE. Managed reproducible environments with **uv**, linting via **Ruff / SQLFluff**, **pre-commit** hooks, and secrets via **GCP Secret Manager**. On Azure, used serverless **Functions + Logic Apps**, and **Power Platform / Dataverse** with a managed-solution CI/CD roadmap.
+
+✅ **BI & Serving** – Delivered insights through **Looker (LookML)** dashboards, **Power BI**, **Quicksight** and self-hosted **Superset**, published **dbt documentation** sites, and Slack-native conversational analytics, enabling self-service across business teams.
 
 ##### Technical Expertise:
-🔹 Cloud Platforms: **Google Cloud Platform, AWS, Microsoft Azure**
-🔹 Databases: **BigQuery, SQL Server, PostgreSQL, Snowflake**
-🔹 ETL & Data Pipelines: **Data Factory, Dagster, dbt, Python, SQL**
-🔹 BI & Visualization: **AWS QuickSight, Apache Superset, Power BI**
-🔹 Data Governance: **Fault detection, data validation, and process automation**
+🔹 Cloud Platforms: **Google Cloud Platform (BigQuery, Cloud Run, Cloud Build, GKE, Cloud SQL, GCS, Secret Manager, VPC-SC), Microsoft Azure (Functions, Logic Apps, SQL, Power Platform), AWS**
+🔹 Databases: **BigQuery, PostgreSQL, SQL Server, Snowflake, pgvector**
+🔹 Orchestration & ETL/ELT: **Dagster, dbt, dlt, Azure Logic Apps, Python, SQL, pandas**
+🔹 AI / LLM Engineering: **LangChain, LangGraph, OpenAI, RAG (pgvector), Langfuse, MCP & agent skills**
+🔹 BI & Visualization: **Looker (LookML), Power BI, Apache Superset, AWS QuickSight, dbt docs**
+🔹 DevOps & IaC: **GitLab CI/CD, Docker, Kubernetes, uv, Ruff/SQLFluff, pre-commit, Bicep**
+🔹 Data Governance: **dbt tests, Great Expectations, CDC, fault detection, data validation, process automation**
 
 ---
 
@@ -61,6 +57,7 @@ data-driven decision-making.
 ✅ **Data Visualization** – Developed **interactive Power BI dashboards**, enabling advanced reporting and analytics.
 
 ##### Technical Expertise:
+
 🔹 Cloud Platforms: **AWS, Microsoft Azure**
 🔹 Databases: **SQL Server, PostgreSQL, Redshift, MySQL, Greenplum**
 🔹 ETL & Data Pipelines: **Azure Data Factory, Talend, HVR, Python, SQL**
@@ -114,8 +111,9 @@ As part of the **BI Support Team**, I played a key role in ensuring data integri
 ✅ **BI & ETL Tools** – Worked with **Tableau, Talend, HVR, MySQL, Pivotal Greenplum**, and Excel for data processing and reporting.  
 
 
-##### Technical Expertise:  
-🔹 Cloud Platforms: **AW**
+##### Technical Expertise:
+
+🔹 Cloud Platforms: **AWS**
 🔹 Databases: **PostgreSQL, Redshift, MySQL, Greenplum**
 🔹 ETL & Data Pipelines: **Talend, HVR, Python, SQL**
 🔹 BI & Visualization: **Tableau**
@@ -140,3 +138,4 @@ As part of the **BI Support Team**, I played a key role in ensuring data integri
 - **Driving license B category**
 - **ECDL certificate**
 - **AWS Certified Cloud Practitioner Certificate**
+- **Anthropic Building with the Claude API Certificate**
