@@ -300,10 +300,17 @@
             gap: 1rem;
             width: max-content;
             animation: scroll 80s linear infinite;
+            padding-block: 0.5rem;
         }
 
         .marquee:hover .marquee__track {
             animation-play-state: paused;
+        }
+
+        .marquee .chip:hover {
+            transform: scale(1.12) translateY(-2px);
+            position: relative;
+            z-index: 10;
         }
 
         @keyframes scroll {
