@@ -31,8 +31,7 @@ As a Senior Data Engineer, I design and deliver **end-to-end, production data an
 ✅ **BI & Serving** – Delivered insights through **Looker (LookML)** dashboards, **Power BI**, **Quicksight** and self-hosted **Superset**, published **dbt documentation** sites, and Slack-native conversational analytics, enabling self-service across business teams.
 
 ##### Technical Expertise:
-🔹 Cloud Platforms: **Google Cloud Platform (BigQuery, Cloud Run, Cloud Build, GKE, Cloud SQL, GCS, Secret Manager,
-VPC-SC), Microsoft Azure (Functions, Logic Apps, SQL, Power Platform), AWS**
+🔹 Cloud Platforms: **Google Cloud Platform (BigQuery, Cloud Run, Cloud Build, GKE, Cloud SQL, GCS, Secret Manager, VPC-SC), Microsoft Azure (Functions, Logic Apps, SQL, Power Platform), AWS**
 🔹 Databases: **BigQuery, PostgreSQL, SQL Server, Snowflake, pgvector**
 🔹 Orchestration & ETL/ELT: **Dagster, dbt, dlt, Azure Logic Apps, Python, SQL, pandas**
 🔹 AI / LLM Engineering: **LangChain, LangGraph, OpenAI, RAG (pgvector), Langfuse, MCP & agent skills**
@@ -58,6 +57,7 @@ data-driven decision-making.
 ✅ **Data Visualization** – Developed **interactive Power BI dashboards**, enabling advanced reporting and analytics.
 
 ##### Technical Expertise:
+
 🔹 Cloud Platforms: **AWS, Microsoft Azure**
 🔹 Databases: **SQL Server, PostgreSQL, Redshift, MySQL, Greenplum**
 🔹 ETL & Data Pipelines: **Azure Data Factory, Talend, HVR, Python, SQL**
@@ -111,8 +111,9 @@ As part of the **BI Support Team**, I played a key role in ensuring data integri
 ✅ **BI & ETL Tools** – Worked with **Tableau, Talend, HVR, MySQL, Pivotal Greenplum**, and Excel for data processing and reporting.  
 
 
-##### Technical Expertise:  
-🔹 Cloud Platforms: **AW**
+##### Technical Expertise:
+
+🔹 Cloud Platforms: **AWS**
 🔹 Databases: **PostgreSQL, Redshift, MySQL, Greenplum**
 🔹 ETL & Data Pipelines: **Talend, HVR, Python, SQL**
 🔹 BI & Visualization: **Tableau**
@@ -137,3 +138,4 @@ As part of the **BI Support Team**, I played a key role in ensuring data integri
 - **Driving license B category**
 - **ECDL certificate**
 - **AWS Certified Cloud Practitioner Certificate**
+- **Anthropic Building with the Claude API Certificate**
