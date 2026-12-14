@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Balázs Járó – Senior Data Engineer – Resume</title>
+<meta name="author" content="Balázs Járó">
+<meta name="description" content="Resume of Balázs Járó, Senior Data Engineer (Budapest, Hungary): data platforms, ELT, data warehousing and LLM/AI engineering on GCP and Azure.">
+<meta name="keywords" content="Senior Data Engineer, Data Engineering, ELT, ETL, Dagster, dbt, dlt, BigQuery, Databricks, Google Cloud Platform, GCP, Microsoft Azure, AWS, PostgreSQL, Snowflake, Python, SQL, LangChain, LangGraph, RAG, LLM, Kubernetes, Docker, GitLab CI/CD, Looker, Power BI, Kimball, Data Warehouse">
+<style>
+  @font-face { font-family: "Inter"; font-weight: 400; src: url(fonts/inter-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Inter"; font-weight: 400; src: url(fonts/inter-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Inter"; font-weight: 500; src: url(fonts/inter-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Inter"; font-weight: 500; src: url(fonts/inter-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Inter"; font-weight: 600; src: url(fonts/inter-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Inter"; font-weight: 600; src: url(fonts/inter-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Inter"; font-weight: 700; src: url(fonts/inter-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Inter"; font-weight: 700; src: url(fonts/inter-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "JetBrains Mono"; font-weight: 400; src: url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2"); }
+
+  :root {
+    --ink: #14171a;
+    --body: #2f353b;
+    --muted: #68717a;
+    --line: #e3e6e9;
+    --accent: #5a6400;        /* deep olive: the site's #faff69 yellow, darkened for print contrast */
+    --marker: #f2f75c;        /* brand yellow, used only as a background highlight */
+  }
+
+  @page { size: A4; margin: 13mm 15mm 12mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 8.9pt; line-height: 1.44; color: var(--body); background: #fff;
+    font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0;
+  }
+  a { color: inherit; text-decoration: none; }
+  strong { color: var(--ink); font-weight: 600; }
+
+  /* Header */
+  header { display: flex; justify-content: space-between; align-items: center; gap: 8pt; padding-bottom: 11pt; border-bottom: 1px solid var(--line); }
+  .photo { width: 29mm; height: 29mm; align-self: flex-start; margin-bottom: -7pt; border-radius: 18px; object-fit: cover; flex: none; border: 1pt solid var(--line); margin-right: 1.5pt; }
+  h1 { font-size: 25pt; line-height: 1.1; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
+  h1 span { background: linear-gradient(transparent 58%, var(--marker) 58%, var(--marker) 92%, transparent 92%); padding: 0 2pt; margin: 0 -2pt; }
+  .headline { margin-top: 3pt; font-size: 11.5pt; font-weight: 500; color: var(--accent); }
+  .contact { margin-top: 7pt; font-size: 8.6pt; color: var(--muted); white-space: nowrap; }
+  .contact .sep { color: #9aa1a8; padding: 0 3pt; }
+  .contact a { color: var(--body); }
+
+  /* Sections */
+  section { margin-top: 12pt; }
+  h2 {
+    font-size: 8.4pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink);
+    display: flex; align-items: center; gap: 6pt; margin-bottom: 7pt;
+  }
+  h2::before { content: ""; width: 9pt; height: 9pt; background: var(--marker); border-radius: 2pt; flex: none; }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  .summary { color: var(--body); }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: 35mm 1fr; column-gap: 10pt; row-gap: 2pt; }
+  .skills dt { font-weight: 600; color: var(--ink); font-size: 8.6pt; }
+  .skills dd { font-size: 8.6pt; }
+
+  /* Jobs */
+  .job { margin-bottom: 10pt; }
+  .job-head, .lead { break-after: avoid; }
+  li, .tech { break-inside: avoid; }
+  .job:last-child { margin-bottom: 0; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+  h3 { font-size: 10.2pt; font-weight: 600; color: var(--ink); }
+  h3 .org { font-weight: 500; color: var(--accent); }
+  h3 .at { color: var(--muted); font-weight: 400; padding: 0 2pt; }
+  .dates { font-family: "JetBrains Mono", monospace; font-size: 7.9pt; color: var(--muted); white-space: nowrap; }
+  .lead { margin-top: 3pt; }
+  ul { list-style: none; margin-top: 4pt; }
+  li { position: relative; padding-left: 10pt; margin-top: 2.2pt; }
+  li::before { content: ""; position: absolute; left: 1pt; top: 0.62em; width: 3.6pt; height: 3.6pt; border-radius: 50%; background: var(--accent); }
+  .tech { margin-top: 4pt; font-size: 8.3pt; color: var(--muted); }
+  .tech strong { color: var(--muted); font-weight: 600; }
+
+  /* Education / certs / languages */
+  .entry { margin-bottom: 3pt; }
+  .at { color: #9aa1a8; padding: 0 5pt; }
+  .entry .dates { font-size: 7.9pt; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="intro">
+    <h1><span>Balázs Járó</span></h1>
+    <p class="headline">Senior Data Engineer</p>
+    <p class="contact">
+      <a href="tel:+36307571638">+36 30 757 1638</a><span class="sep">·</span><a href="mailto:jarobalazs@gmail.com">jarobalazs@gmail.com</a><span class="sep">·</span><a href="https://linkedin.com/in/balazs-jaro">linkedin.com/in/balazs-jaro</a><span class="sep">·</span><a href="https://jarobalazs.github.io/resume/">jarobalazs.github.io/resume</a>
+    </p>
+  </div>
+  <img class="photo" src="../img/new_profile_pic.jpeg" alt="Photo of Balázs Járó">
+</header>
+
+<main>
+
+<section>
+  <h2>Summary</h2>
+  <p class="summary">
+    Senior Data Engineer with 6+ years of experience across data engineering, business intelligence and database administration.
+    I design and deliver <strong>end-to-end, production data and AI platforms</strong> across multiple industries: gig marketplaces,
+    cross-border energy trading, dental SaaS, airline catering, healthcare, commercial property insurance, and internal finance &amp; people analytics.
+    I work primarily on a modern <strong>Dagster + dbt + BigQuery</strong> stack on <strong>Google Cloud Platform</strong>, complemented by
+    <strong>dlt</strong> for ingestion and <strong>LangChain / LangGraph</strong> agentic AI, alongside <strong>Microsoft Azure</strong> and a
+    <strong>Databricks</strong> lakehouse for Microsoft-centric engagements. My focus is scalable ELT architecture, data quality, cloud-native orchestration and, increasingly,
+    <strong>LLM/AI engineering</strong>.
+  </p>
+</section>
+
+<section>
+  <h2>Technical Skills</h2>
+  <dl class="skills">
+    <dt>Cloud Platforms:</dt>
+    <dd>Google Cloud Platform (BigQuery, Cloud Run, Cloud Build, GKE, Cloud SQL, GCS, Secret Manager, VPC-SC); Microsoft Azure (Databricks, Functions, Logic Apps, Azure SQL, Data Factory, Blob Storage, Power Platform / Dataverse); AWS</dd>
+    <dt>Databases:</dt>
+    <dd>BigQuery, Databricks (Delta), PostgreSQL, SQL Server, Snowflake, Redshift, MySQL, Greenplum, pgvector</dd>
+    <dt>Orchestration &amp; ELT:</dt>
+    <dd>Dagster, dbt, dlt (dltHub), Databricks Lakeflow Jobs, Azure Data Factory, Azure Logic Apps, Talend, HVR, Python, SQL, pandas</dd>
+    <dt>Data Modeling:</dt>
+    <dd>Kimball dimensional modeling, star schemas, medallion architecture, SCD Type 2, incremental models, snapshots</dd>
+    <dt>AI / LLM Engineering:</dt>
+    <dd>LangChain, LangGraph, OpenAI, RAG (pgvector), Langfuse, text-to-SQL agents, MCP &amp; agent skills</dd>
+    <dt>BI &amp; Visualization:</dt>
+    <dd>Looker (LookML), Power BI, Tableau, Apache Superset, AWS QuickSight, dbt docs</dd>
+    <dt>DevOps &amp; IaC:</dt>
+    <dd>GitLab CI/CD, GitHub, Docker, Kubernetes, uv, Ruff, SQLFluff, pre-commit, semantic release, Bicep</dd>
+    <dt>Data Quality:</dt>
+    <dd>dbt tests, data contracts, Great Expectations, pytest, source freshness checks, CDC, data validation, fault detection, process automation</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Experience</h2>
+
+  <article class="job">
+    <div class="job-head">
+      <h3>Senior Data Engineer<span class="at">·</span><span class="org">Supercharge</span></h3>
+      <span class="dates">Nov 2023 – Present</span>
+    </div>
+    <ul>
+      <li><strong>Orchestration &amp; ELT pipelines:</strong> Built and operated Dagster-orchestrated platforms (Dagster Cloud and self-hosted on GKE / Kubernetes) using software-defined assets with explicit lineage, schedules, run-failure sensors and retry policies, and Databricks Lakeflow Jobs deployed as code. Engineered incremental, watermark-based ingestion from REST APIs (HubSpot, Salesforce, Zendesk, Jira, Tempo, Empire, JAO, Google Ads), GA4 exports, Google Sheets / Drive and unstructured PDF / Excel documents, using dltHub and custom config-driven ingestion frameworks.</li>
+      <li><strong>Cloud data warehousing:</strong> Designed multi-layered, medallion-style data warehouses (raw, staging, datamart / reports layers) in BigQuery, PostgreSQL and a Databricks lakehouse (Unity Catalog) on Azure, applying Kimball dimensional modeling (star schemas, surrogate keys), incremental materializations, SCD Type 2 and point-in-time snapshot patterns.</li>
+      <li><strong>Data transformation:</strong> Used dbt for modular, tested, documented models and integrated dbt lineage into Dagster via custom translators. Delivered advanced analytics SQL, including customer segmentation (NTILE / percentile ranking, lifecycle stages via LAG / LEAD) and marketing-attribution and funnel models.</li>
+      <li><strong>AI / LLM engineering:</strong> Built a production agentic text-to-SQL “AI Data Analyst” on LangChain that lets business users query the finance warehouse from Slack: a self-correcting 4-tool agent (pgvector RAG over dbt metadata, fuzzy entity resolution, validated BigQuery execution, chart generation) deployed serverless on Cloud Run. Implemented a dbt-metadata RAG pipeline (OpenAI embeddings in pgvector, HNSW / halfvec indexes), full Langfuse observability (tracing, managed prompts, feedback scoring) and SQL-injection-safe query execution.</li>
+      <li><strong>Data quality &amp; testing:</strong> Established data quality frameworks with dbt schema and unit tests, data-contract tests on source schemas, Great Expectations, source freshness checks, ETL metadata / observability logging and pytest unit tests, improving reliability and trust across pipelines.</li>
+      <li><strong>DevOps, CI/CD &amp; IaC:</strong> Implemented GitLab CI/CD (shared templates, lint stages, semantic release, branch and production deploys), Cloud Build to Cloud Run, Docker images, Kubernetes rollouts to GKE and Databricks bundles deployed from CI, with reproducible environments via uv, Ruff / SQLFluff, pre-commit and GCP Secret Manager. On Azure, also Functions, Logic Apps and Power Platform.</li>
+      <li><strong>BI &amp; serving:</strong> Delivered insights through Looker (LookML), Power BI, QuickSight and self-hosted Superset dashboards, published dbt documentation sites and Slack-native conversational analytics, enabling self-service for business teams.</li>
+    </ul>
+  </article>
+
+  <article class="job">
+    <div class="job-head">
+      <h3>Senior BI Developer<span class="at">·</span><span class="org">AutoWallis Group</span></h3>
+      <span class="dates">Apr 2023 – Nov 2023</span>
+    </div>
+    <p class="lead">Evaluated and developed BI requirements, ensuring effective data integration and visualization strategies.</p>
+    <ul>
+      <li><strong>BI strategy &amp; development:</strong> Assessed and implemented BI solutions to support data-driven decision-making.</li>
+      <li><strong>Cloud data management:</strong> Designed and managed data integrations, storage models and ETL workflows using Microsoft Azure SQL Server, Azure Data Factory and Blob Storage.</li>
+      <li><strong>Data visualization:</strong> Developed interactive Power BI dashboards for advanced reporting and analytics.</li>
+    </ul>
+    <p class="tech"><strong>Tech:</strong> Microsoft Azure, AWS, SQL Server, PostgreSQL, Redshift, MySQL, Greenplum, Azure Data Factory, Talend, HVR, Python, SQL, Power BI, Tableau</p>
+  </article>
+
+  <article class="job">
+    <div class="job-head">
+      <h3>BI Developer<span class="at">·</span><span class="org">Starschema Ltd.</span></h3>
+      <span class="dates">May 2022 – Apr 2023</span>
+    </div>
+    <ul>
+      <li><strong>BI development &amp; automation:</strong> Developed and optimized ETL workflows and data transformations using Python and SQL.</li>
+      <li><strong>End-to-end delivery:</strong> Designed, implemented and tested BI solutions based on customer requirements, ensuring a seamless transition to production.</li>
+      <li><strong>Data management &amp; integration:</strong> Assessed, planned and implemented data collection, storage and processing solutions to improve data availability and accuracy.</li>
+      <li><strong>Documentation &amp; knowledge sharing:</strong> Provided comprehensive documentation and knowledge transfer to operational teams for long-term system maintenance.</li>
+    </ul>
+  </article>
+
+  <article class="job">
+    <div class="job-head">
+      <h3>Database Administrator<span class="at">·</span><span class="org">Starschema Ltd.</span></h3>
+      <span class="dates">Jun 2021 – May 2022</span>
+    </div>
+    <ul>
+      <li><strong>Data warehouse management:</strong> Administered PostgreSQL, Redshift and other database systems for optimal performance and availability.</li>
+      <li><strong>ETL optimization:</strong> Monitored and improved ETL workflows, increasing the efficiency of data ingestion and transformation.</li>
+      <li><strong>L3 support:</strong> Troubleshot complex database, ETL and reporting issues for internal teams and end users.</li>
+      <li><strong>Version control &amp; governance:</strong> Maintained database versioning in GitHub, managed database permissions and applied data security and governance best practices.</li>
+      <li><strong>Cloud:</strong> Worked with AWS services to integrate and scale cloud-based data solutions.</li>
+    </ul>
+  </article>
+
+  <article class="job">
+    <div class="job-head">
+      <h3>Business Intelligence Support<span class="at">·</span><span class="org">Starschema Ltd.</span></h3>
+      <span class="dates">Sep 2020 – Jun 2021</span>
+    </div>
+    <ul>
+      <li><strong>Data quality:</strong> Monitored and analyzed data inconsistencies, helping BI teams troubleshoot and resolve data issues.</li>
+      <li><strong>L2 support:</strong> Managed support tickets and resolved database, ETL and reporting errors promptly.</li>
+      <li><strong>Monitoring:</strong> Supervised server, database and data loading processes in collaboration with international teams.</li>
+      <li><strong>Cross-functional communication:</strong> Acted as a bridge between technical and business teams for proactive issue resolution.</li>
+    </ul>
+    <p class="tech"><strong>Tech:</strong> Tableau, Talend, HVR, MySQL, Pivotal Greenplum, Excel</p>
+  </article>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <p class="entry"><strong>BSc in Mechatronics Engineering</strong><span class="at">·</span>University of Pannonia<span class="at">·</span><span class="dates">2016 – 2020</span></p>
+  <p class="entry"><strong>BA in Economics in Tourism and Catering</strong><span class="at">·</span>University of Pannonia<span class="at">·</span><span class="dates">2011 – 2015</span></p>
+  <p class="entry"><strong>Secondary School Diploma, English Language and IT Class</strong><span class="at">·</span>Lóczy Lajos High School<span class="at">·</span><span class="dates">2006 – 2011</span></p>
+</section>
+
+<section>
+  <h2>Certifications</h2>
+  <p class="entry">AWS Certified Cloud Practitioner<span class="at">·</span>Anthropic: Building with the Claude API<span class="at">·</span>ECDL</p>
+</section>
+
+<section>
+  <h2>Languages &amp; Other</h2>
+  <p class="entry"><strong>English:</strong> Fluent<span class="at">·</span><strong>German:</strong> Passive<span class="at">·</span><strong>Driving licence:</strong> Category B</p>
+</section>
+
+</main>
+</body>
+</html>

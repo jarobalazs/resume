@@ -7,12 +7,13 @@ Supercharge experience section of the CV.*
 
 ## Overview & Cross-Project Technology Map
 
-During the Supercharge tenure (Nov 2023 – Present) the work spanned **7 production / pilot
+During the Supercharge tenure (Nov 2023 – Present) the work spanned **8 production / pilot
 projects** across multiple industries (gig marketplace, energy trading, dental SaaS, airline
-catering, internal finance & people analytics, and healthcare). The dominant modern data stack
+catering, internal finance & people analytics, healthcare, and commercial property insurance). The dominant modern data stack
 was **Dagster + dbt + BigQuery on GCP**, complemented by **dlt** for ingestion, **LangChain /
 LangGraph** for agentic AI, and **Azure** (Functions, Logic Apps, SQL, Power Platform) for the
-Microsoft-centric engagements.
+Microsoft-centric engagements. The latest engagement (Avalon) moved the same dbt-centred approach
+onto a **Databricks lakehouse** (Unity Catalog, Lakeflow Jobs, bundles) on Azure.
 
 | Project | Domain | Cloud | Warehouse | Orchestration | Transform | Ingestion | Serving / BI | AI |
 |---|---|---|---|---|---|---|---|---|
@@ -23,27 +24,31 @@ Microsoft-centric engagements.
 | **AI Data Analyst** | Finance self-service analytics | GCP | BigQuery | LangGraph agent loop | dbt (semantic layer) | Offline embedding pipeline | **Slack** + REST API | **LangChain/LangGraph, pgvector RAG, Langfuse** |
 | **SC Finance** | Internal finance & people analytics | GCP | BigQuery | Dagster (Cloud) | 87 hand-rolled BigQuery SQL models | Custom (Jira, Tempo, Sheets/Drive) | BI / dashboards | **OpenAI** survey summarization |
 | **Siili / HUS** | Healthcare contact-center | Azure / Power Platform | Dataverse | Power Platform Dataflows | Power Fx / Dataflows | Excel → Dataverse | Power Apps Canvas | AI-assisted dev |
+| **Avalon** | Commercial property insurance | Azure | **Databricks** (Unity Catalog, Delta) | **Lakeflow Jobs** (Declarative Automation Bundle) | dbt 1.12 (dbt-databricks) | PySpark JDBC mirror of a versioned Postgres contract | **Power BI** (Direct Lake via Fabric) | Claude Code skills (gap analysis) |
 
 **Consolidated tooling, practices & methodologies observed across projects:**
 
 - **Orchestration:** Dagster (software-defined assets, jobs, schedules, sensors, retry policies
-  with exponential backoff + jitter), Dagster Cloud & self-hosted on GKE; Azure Logic Apps.
+  with exponential backoff + jitter), Dagster Cloud & self-hosted on GKE; Azure Logic Apps;
+  Databricks Lakeflow Jobs deployed as Declarative Automation Bundles (formerly Asset Bundles).
 - **Transformation:** dbt (core, bigquery, postgres) with layered medallion modeling, incremental
   `merge`/`insert_overwrite` materializations, surrogate keys, `dbt_utils`/`dbt_date`, schema
-  tests, `persist_docs`, custom `DagsterDbtTranslator`; hand-rolled SQL modeling where dbt absent.
+  tests, `persist_docs`, custom `DagsterDbtTranslator`; dbt unit tests and enforced model
+  contracts (dbt-databricks); hand-rolled SQL modeling where dbt absent.
 - **Ingestion:** dlt (dltHub) declarative EL, custom incremental API frameworks (parent/child ID
   diffing, watermarking), REST API integration (HubSpot, Jira, Tempo, Salesforce, Zendesk, JAO,
   Empire, Google Ads, Google Sheets/Drive), unstructured document parsing (PDF/Excel).
 - **Cloud:** GCP (BigQuery, Cloud Run, Cloud Build, Artifact Registry, Secret Manager, Cloud SQL,
   GCS, Data Transfer Service, GKE, VPC-SC), Azure (Functions, Logic Apps, SQL DB, Blob, Power
-  Platform / Dataverse, Cosmos DB, Data Factory).
+  Platform / Dataverse, Cosmos DB, Data Factory, Databricks, Fabric).
 - **AI / LLM engineering:** LangChain 1.x + LangGraph agents, agentic text-to-SQL, pgvector RAG
   (HNSW/halfvec, OpenAI `text-embedding-3-large`), Langfuse observability (tracing, managed
   prompts, scoring), RapidFuzz entity resolution, OpenAI/ChatGPT/Perplexity for enrichment &
   summarization, MCP & agent-skills (skills-lock.json) AI-assisted workflows.
 - **Data quality & testing:** dbt schema tests (not_null/unique/relationships/accepted_values),
   Great Expectations, pytest unit tests, SQL validation/sanitization, source freshness, ETL
-  metadata/observability logging.
+  metadata/observability logging, data-contract tests (column presence and classification checked
+  before a model builds), classification-based PII/confidential guards on external outputs.
 - **DevOps / CI/CD:** GitLab CI (shared "jarvis" templates, lint stages, semantic-release,
   branch + prod deployments, code-quality reports), Cloud Build, Docker/BuildKit, Kubernetes
   rollout, uv package management, Ruff + SQLFluff + flake8 + isort linting, pre-commit hooks.
@@ -307,3 +312,63 @@ ETL, Excel/SharePoint → Dataverse). Pilot/PoC, single DEV environment.
 `pac` CLI + powerplatform-actions. Source-control of Power Platform solutions (YAML/CSV exports),
 dimensional/junction-table data modeling with alternate-key upserts, AI-assisted/prompt-driven
 development (Prompts.md), architecture decision records.
+
+---
+
+## 8. Avalon — Insurance Data Lakehouse on Databricks (Azure)
+
+**Domain.** Avalon is a commercial property insurance platform (submissions, quoting, underwriting,
+bound policies, loss runs and claims). The data platform feeds five **Power BI** dashboards:
+**Results** for external reinsurance carriers (loss ratio, bound premium, prorated TIV, rate
+adequacy, TIV by wind tier), **Operations** for restricted management use (premium waterfall,
+broker commission, Avalon margin, the book as of any past date), **Submissions & Hit Ratio**
+(funnel, cycle times, declines, quote-to-bind), **Loss & Claims Analysis** and **Renewal Summary**.
+Team project (Sep 2026 – present) with two other engineers.
+
+**Infrastructure.** Azure **Databricks** with **Unity Catalog** (one catalog per environment,
+`bronze` / `silver` / `gold_internal` / `gold_external` schemas), Delta tables, a PRO SQL warehouse
+for dbt, job clusters under a team cluster policy, running as a per-environment service principal.
+Source: the backend's PostgreSQL, read **only** through versioned `data_exchange_v*` contract views
+(TLS verify-full, root CAs installed by a cluster init script). Gold is mirrored to **Microsoft
+Fabric** for Power BI **Direct Lake**. Deployed only by GitLab CI from `main`.
+
+**What was built.**
+- A **bronze mirror** of the backend contract (`bronze_copy.py`, ~730 lines, PySpark over JDBC):
+  each run finds the newest live contract schema, reads all 40 views in full as text, and writes a
+  load log and a column-classification table; a Databricks SQL alert on the load log posts to
+  Slack.
+- A **schema-on-write silver layer**: 40 hand-written, typed `base_` models (one per contract view),
+  5 `int_` business-rule models and a conformed **Kimball star schema** of 11 `dim_` and 14 `fct_`
+  models (submissions funnel, quote versions, assignments, location terms and premiums, loss runs,
+  policies, accounts, brokers, geography). Business inputs (IBNR factors, KPI parameters, submission
+  states, red flags) come in as dbt seeds.
+- **Data-contract tests** (custom generic dbt tests) that fail when a column silver uses is missing
+  from the latest contract or its classification changed, so a breaking backend change stops the
+  model before it builds.
+- **Gold per dashboard**: one small star of `rpt_<dashboard>__*` tables with enforced dbt model
+  contracts per Power BI dashboard (Submissions, Operations, Results so far). External
+  (reinsurance-carrier) tables live in `gold_external`; a pytest check blocks any `confidential` or
+  `pii` column from it.
+- **Lakeflow Jobs as code** (Declarative Automation Bundle): `bronze_copy`, `dbt_build` (one
+  `dbt build` of silver and gold) and `lakehouse_refresh` chaining them, with Slack failure
+  notifications, timeouts and per-environment variables.
+- Data-team docs: KPI definitions for the five dashboards, KPI-to-source data mapping (legacy SQL
+  Server system vs the new platform), backend **gap analyses** per backend ticket, and dashboard
+  mockups.
+
+**Own contributions.** Built the first **silver datamart layer** and its `silver_build` /
+`warehouse_refresh` jobs (ARM-289, ~110 files: dimensions, facts, intermediate models, seeds, unit
+tests); the **Operations gold table** on the bound book (one row per premium-snapshot version and
+policy location, premium-waterfall lines, ARM-1444); the **Results gold star** (in progress) for reinsurance
+carriers (location terms, monthly earned exposure, periods, states, parameters); contract-release
+pinning and a `full_read` re-load parameter for the bronze job; the gap analysis and data mapping for
+four of the five dashboards; and the dashboard mockups.
+
+**Tools & practices.** Databricks (Unity Catalog, Delta, Lakeflow Jobs, SQL warehouse, SQL alerts,
+secret scopes, service principals), Declarative Automation Bundles + Databricks CLI, PySpark/JDBC,
+dbt-core 1.12 + dbt-databricks (unit tests, model contracts, seeds, custom schema macro, custom
+generic tests), Python 3.12/3.13 + **uv**, pytest, Ruff, SQLFluff, yamllint. **GitLab CI**
+(commitlint → lint → pytest + `dbt parse` → `deploy-dev` as a CI service principal). Medallion +
+Kimball modeling, data contracts, schema-on-write, column classification (PII / confidential),
+infrastructure-as-code grants kept in a separate repo. **Claude Code** with a custom
+`backend-system-gap-analysis` skill for checking backend code against data requirements.
